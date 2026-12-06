@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a game · The Situation Downtown</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../images/favicon-32.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0a0710 url(../images/hero.jpg) center / cover; color: #f4f1ea; font: 18px/1.5 system-ui, sans-serif; }
+  main { background: #0a0710e6; padding: 32px 36px; max-width: 520px; border: 1px solid #ffffff22; text-align: center; }
+  h1 { font-size: 22px; margin: 0 0 8px; letter-spacing: .04em; text-transform: uppercase; }
+  .code { font: 700 44px/1 ui-monospace, monospace; letter-spacing: .18em; margin: 18px 0 6px; color: #fcac00; }
+  .sub { color: #c9c3d6; font-size: 15px; }
+  .button { display: inline-block; margin: 14px 6px 0; padding: 12px 22px; background: #fcac00; color: #0a0710; text-decoration: none; font-weight: 700; }
+  .button.quiet { background: transparent; color: #f4f1ea; border: 1px solid #ffffff55; }
+  #opening { display: none; }
+</style>
+</head>
+<body>
+<main>
+<h1>The Situation Downtown</h1>
+<p class="sub">Someone wants you in their game. Its code:</p>
+<div class="code" id="code"></div>
+<p class="sub" id="nocode" style="display:none">This link carries no code. Ask your friend for a fresh one.</p>
+<p class="sub" id="opening">Opening the game&hellip; If nothing happens in a few seconds, the game is not installed yet, or has not been run once.</p>
+<p><a class="button" id="open" href="#">Open the game</a><a class="button quiet" href="https://danplayermckinnon.itch.io/the-situation-downtown-playtest">Get the game</a></p>
+<p class="sub">Or start the game yourself and type the code into Join on the friends page.</p>
+</main>
+<script>
+  const code = (new URLSearchParams(location.search).get("code") || location.hash.slice(1) || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase();
+  const link = "thesituation://join/" + code;
+  document.getElementById("code").textContent = code;
+  if (!code) { document.getElementById("nocode").style.display = ""; document.getElementById("open").style.display = "none"; }
+  else {
+    document.getElementById("open").href = link;
+    document.getElementById("open").addEventListener("click", () => { document.getElementById("opening").style.display = ""; });
+    setTimeout(() => { document.getElementById("opening").style.display = ""; location.href = link; }, 400);
+  }
+</script>
+</body>
+</html>
